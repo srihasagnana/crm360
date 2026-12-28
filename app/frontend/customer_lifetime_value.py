@@ -1,6 +1,12 @@
+import os
+from dotenv import load_dotenv
 import pandas as pd
 import requests
 import streamlit as st
+
+load_dotenv()
+API_BASE_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
+
 
 st.set_page_config(
     layout="wide"
@@ -8,7 +14,7 @@ st.set_page_config(
 
 def customer_lifetime_value_function():
     st.title("Customer lifetime value")
-    responses=requests.get("http://127.0.0.1:8000/api/analytics/customer_lifetime_value")
+    responses=requests.get(f"{API_BASE_URL}/api/analytics/customer_lifetime_value")
     data=responses.json()
     data=pd.DataFrame(data)
     max_clv=data.loc[data['clv'].idxmax()]
@@ -41,7 +47,7 @@ def customer_lifetime_value_function():
 
 def customer_top10_by_revenue_func():
     st.write("top 10 customers by revenue")
-    responses = requests.get("http://127.0.0.1:8000/api/analytics/customer_top10_by_revenue")
+    responses = requests.get(f"{API_BASE_URL}/api/analytics/customer_top10_by_revenue")
     data = responses.json()
     data = pd.DataFrame(data)
     st.dataframe(data,hide_index=True)

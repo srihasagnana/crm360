@@ -9,9 +9,14 @@ from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.metrics import accuracy_score, classification_report, recall_score, f1_score
 import joblib
 from imblearn.over_sampling import SMOTE
+import os
+from dotenv import load_dotenv
 
-response1=requests.get("http://127.0.0.1:8000/api/order/orders")
-response2=requests.get("http://127.0.0.1:8000/api/customer/customers")
+load_dotenv()
+API_BASE_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
+
+response1=requests.get(f"{API_BASE_URL}/api/order/orders")
+response2=requests.get(f"{API_BASE_URL}/api/customer/customers")
 df1=response1.json()
 df2=response2.json()
 df1=pd.DataFrame(df1)

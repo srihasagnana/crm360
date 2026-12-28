@@ -7,8 +7,13 @@ from sklearn.model_selection import train_test_split
 from sklearn.impute import SimpleImputer
 import requests
 import pandas as pd
+import os
+from dotenv import load_dotenv
 
-response1=requests.get("http://127.0.0.1:8000/api/order/orders")
+load_dotenv()
+API_BASE_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
+
+response1=requests.get(f"{API_BASE_URL}/api/order/orders")
 df=response1.json()
 df=pd.DataFrame(df)
 

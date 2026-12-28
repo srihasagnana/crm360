@@ -2,8 +2,13 @@ import numpy as np
 import requests
 import pandas as pd
 from scipy import stats
+import os
+from dotenv import load_dotenv
 
-response=requests.get("http://127.0.0.1:8000/api/customer/customers")
+load_dotenv()
+API_BASE_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
+
+response=requests.get(f"{API_BASE_URL}/api/customer/customers")
 df=response.json()
 df=pd.DataFrame(df)
 

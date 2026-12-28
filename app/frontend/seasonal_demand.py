@@ -3,10 +3,15 @@ import pandas as pd
 import requests
 import streamlit as st
 import plotly.express as px
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+API_BASE_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
 
 def seasonal_demand_index_func():
     st.title("Seasonal Demand Index")
-    responses = requests.get("http://127.0.0.1:8000/api/analytics/monthly_revenue")
+    responses = requests.get(f"{API_BASE_URL}/api/analytics/monthly_revenue")
     data = responses.json()
     data = pd.DataFrame(data)
     data['month']=data['month'].apply(lambda x:calendar.month_name[x])

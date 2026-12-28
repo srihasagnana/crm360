@@ -3,9 +3,14 @@ import requests
 import streamlit as st
 import seaborn as sns
 import matplotlib.pyplot as plt
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+API_BASE_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
 
 def cohort_retention_matrix_func():
-    responses = requests.get("http://127.0.0.1:8000/api/analytics/cohort_retention_matrix")
+    responses = requests.get(f"{API_BASE_URL}/api/analytics/cohort_retention_matrix")
     data=responses.json()
     data=pd.DataFrame(data)
     st.title("Cohort Retention Matrix")

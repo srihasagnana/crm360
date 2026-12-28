@@ -9,10 +9,15 @@ from sklearn.tree import DecisionTreeClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report, roc_auc_score, \
     average_precision_score
+import os
+from dotenv import load_dotenv
 
-response1=requests.get("http://127.0.0.1:8000/api/deal/deals")
-response2=requests.get("http://127.0.0.1:8000/api/customer/customers")
-response3=requests.get("http://127.0.0.1:8000/api/interaction/interactions")
+load_dotenv()
+API_BASE_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
+
+response1=requests.get(f"{API_BASE_URL}/api/deal/deals")
+response2=requests.get(f"{API_BASE_URL}/api/customer/customers")
+response3=requests.get(f"{API_BASE_URL}/api/interaction/interactions")
 df1=response1.json()
 df2=response2.json()
 df3=response3.json()

@@ -2,6 +2,11 @@ import joblib
 import streamlit as st
 import requests
 import pandas as pd
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+API_BASE_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
 
 st.set_page_config(layout="wide")
 
@@ -9,7 +14,7 @@ def revenue_forecast():
     st.title("Next Month Revenue Forecast")
 
     if st.button("predict next month revenue"):
-        response1=requests.get("http://127.0.0.1:8000/api/order/orders")
+        response1=requests.get(f"{API_BASE_URL}/api/order/orders")
         df=response1.json()
         df=pd.DataFrame(df)
 

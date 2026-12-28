@@ -6,12 +6,17 @@ from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
 from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
+import os
+from dotenv import load_dotenv
 
-response1=requests.get("http://127.0.0.1:8000/api/deal/deals")
-response2=requests.get("http://127.0.0.1:8000/api/customer/customers")
-response3=requests.get("http://127.0.0.1:8000/api/interaction/interactions")
-response4=requests.get("http://127.0.0.1:8000/api/contact/contacts")
-response5=requests.get("http://127.0.0.1:8000/api/order/orders")
+load_dotenv()
+API_BASE_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
+
+response1=requests.get(f"{API_BASE_URL}/api/deal/deals")
+response2=requests.get(f"{API_BASE_URL}/api/customer/customers")
+response3=requests.get(f"{API_BASE_URL}/api/interaction/interactions")
+response4=requests.get(f"{API_BASE_URL}/api/contact/contacts")
+response5=requests.get(f"{API_BASE_URL}/api/order/orders")
 df1=response1.json()
 df2=response2.json()
 df3=response3.json()
